@@ -1,0 +1,287 @@
+/* ============================================================================
+ * Akria-Turbo (📦 CN的Akria极速引擎) v1.0.0 — Base UI & Component Styles
+ * Prefix: atb-* (isolated namespace; runtime module styles are injected &
+ * removed dynamically by each sub-module's activate/deactivate lifecycle)
+ * ============================================================================ */
+
+#atb-settings .atb-master-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 9px;
+    margin: 2px 0 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    background: rgba(10, 16, 28, 0.52);
+}
+
+#atb-settings .atb-conflict-banner {
+    display: none;
+    margin: 0 0 8px;
+    padding: 7px 9px;
+    border-radius: 7px;
+    border: 1px solid rgba(251, 191, 36, 0.48);
+    background: rgba(245, 158, 11, 0.14);
+    color: #fde68a;
+    font-size: 0.8em;
+    line-height: 1.48;
+}
+
+#atb-settings .atb-group {
+    margin: 6px 0;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 7px;
+    background: rgba(10, 14, 24, 0.36);
+    overflow: hidden;
+}
+
+#atb-settings .atb-group > summary {
+    padding: 7px 10px;
+    font-weight: 700;
+    font-size: 0.9em;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(15, 23, 42, 0.45);
+}
+
+#atb-settings .atb-group > summary::-webkit-details-marker {
+    display: none;
+}
+
+#atb-settings .atb-group-body {
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#atb-settings .atb-sub-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px 0 2px 20px;
+}
+
+#atb-settings .atb-chip-btn {
+    padding: 2px 8px;
+    font-size: 0.82em;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.36);
+    background: rgba(15, 23, 42, 0.55);
+    color: inherit;
+    cursor: pointer;
+    min-height: 28px;
+}
+
+#atb-settings .atb-chip-btn.is-active {
+    border-color: rgba(56, 189, 248, 0.85);
+    background: rgba(14, 165, 233, 0.24);
+    color: #e0f2fe;
+    font-weight: 700;
+}
+
+#atb-settings .atb-num-input {
+    width: 72px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+#atb-settings .atb-note {
+    font-size: 0.78em;
+    opacity: 0.78;
+    line-height: 1.45;
+}
+
+#atb-settings .atb-cleaner-box {
+    margin-top: 4px;
+    padding: 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    background: rgba(8, 13, 24, 0.48);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#atb-settings .atb-cleaner-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 5px 6px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.45);
+    font-size: 0.82em;
+    line-height: 1.42;
+}
+
+/* Preset Drag Insertion Line & Ghost */
+.atb-drag-indicator {
+    position: fixed;
+    left: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: #38bdf8;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
+    pointer-events: none;
+    z-index: 99999;
+    display: none;
+}
+
+.atb-drag-source-row {
+    opacity: 0.42 !important;
+    outline: 1px dashed rgba(56, 189, 248, 0.75);
+}
+
+/* WorldInfo Search & Batch Replace Toolbar */
+.atb-wi-sr-wrap {
+    margin: 6px 0 8px;
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    border-radius: 8px;
+    background: rgba(10, 16, 28, 0.62);
+    overflow: hidden;
+}
+
+.atb-wi-sr-wrap > summary {
+    padding: 7px 10px;
+    font-size: 0.88em;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.atb-wi-sr-body {
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.atb-wi-sr-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.atb-wi-sr-inputs input[type="text"] {
+    flex: 1 1 150px;
+    min-width: 0;
+}
+
+.atb-wi-sr-opts,
+.atb-wi-sr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.83em;
+}
+
+.atb-wi-sr-status {
+    font-size: 0.8em;
+    color: #bae6fd;
+    line-height: 1.4;
+}
+
+.atb-wi-entry-match {
+    outline: 1px solid rgba(56, 189, 248, 0.72) !important;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.32) !important;
+}
+
+.atb-wi-entry-hidden {
+    display: none !important;
+}
+
+/* Message Edit Bottom Large Touch Action Bar */
+.atb-edit-bottom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.atb-edit-bottom-btn {
+    min-height: 36px;
+    min-width: 84px;
+    padding: 6px 14px;
+    border-radius: 7px;
+    font-size: 0.9em;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    touch-action: manipulation;
+}
+
+.atb-edit-bottom-btn.is-confirm {
+    background: rgba(16, 185, 129, 0.24);
+    border: 1px solid rgba(16, 185, 129, 0.72);
+    color: #d1fae5;
+}
+
+.atb-edit-bottom-btn.is-cancel {
+    background: rgba(244, 63, 94, 0.16);
+    border: 1px solid rgba(244, 63, 94, 0.52);
+    color: #ffe4e6;
+}
+
+/* Auto-Retry Cancelable Floating Banner */
+#atb-retry-banner {
+    position: fixed;
+    left: 50%;
+    bottom: 72px;
+    transform: translateX(-50%);
+    z-index: 28000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100vw - 24px);
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.94);
+    border: 1px solid rgba(251, 191, 36, 0.65);
+    color: #fef3c7;
+    font-size: 0.85em;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+#atb-retry-banner button {
+    padding: 3px 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(251, 113, 133, 0.6);
+    background: rgba(225, 29, 72, 0.24);
+    color: #ffe4e6;
+    cursor: pointer;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Low-freq OpenAI settings collapsible wrapper */
+.atb-lowfreq-details {
+    margin: 6px 0;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 7px;
+    background: rgba(10, 14, 24, 0.35);
+    padding: 4px 8px;
+}
+
+.atb-lowfreq-details > summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 4px 2px;
+    user-select: none;
+}
