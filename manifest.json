@@ -1,10 +1,10 @@
 {
-    "display_name": "📦 CN的Akria极速引擎",
+    "display_name": "⚡ CN的极速引擎",
     "loading_order": -100,
     "js": "index.js",
     "css": "style.css",
     "author": "CNAkria",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "homePage": "https://github.com/CNAkria/Akria-Turbo",
     "auto_update": true,
     "hooks": {

@@ -15,8 +15,8 @@ import {
 } from './cleaner.js';
 
 export const EXT_SETTINGS_KEY = 'akria_turbo';
-export const EXT_VERSION      = '1.0.0';
-const TOASTR_TITLE            = 'CN的Akria极速引擎';
+export const EXT_VERSION      = '1.0.1';
+const TOASTR_TITLE            = 'CN的极速引擎';
 
 export const DEFAULTS = Object.freeze({
     schemaVersion:                    1,
@@ -159,9 +159,14 @@ function buildSettingsHtml() {
     return `
 <div id="atb-settings" class="extension_settings">
     <div class="inline-drawer">
-        <div class="inline-drawer-toggle inline-drawer-header">
-            <b>📦 CN的Akria极速引擎</b>
-            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+        <div class="inline-drawer-toggle inline-drawer-header atb-ext-theme-bar">
+            <div class="atb-ext-bar-left">
+                <b>⚡ CN的极速引擎</b>
+            </div>
+            <div class="atb-ext-bar-right">
+                <span class="atb-ext-bar-pill" id="atb-drawer-pill">已加速</span>
+                <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down atb-ext-bar-icon"></div>
+            </div>
         </div>
         <div class="inline-drawer-content">
             <div id="atb-conflict-banner" class="atb-conflict-banner"></div>
@@ -341,6 +346,13 @@ export function syncSettingsUi() {
     const retryInput = document.getElementById('atb-chat-retry-max');
     if (retryInput instanceof HTMLInputElement) {
         retryInput.value = String(s.generateRetryMax);
+    }
+
+    const barPill = document.getElementById('atb-drawer-pill');
+    if (barPill) {
+        const enabled = Boolean(s.enabled);
+        barPill.textContent = enabled ? '已加速 · 全速' : '已停用';
+        barPill.classList.toggle('is-paused', !enabled);
     }
 
     // Conflict banner detection
