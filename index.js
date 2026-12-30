@@ -1,8 +1,11 @@
 /**
  * @file Akria-Turbo/index.js
- * @description Main orchestrator for 📦 CN的Akria极速引擎 (Akria-Turbo v1.0.0).
- *              Coordinates 5 fully decoupled, sandboxed frontend turbo module groups
- *              with clean onEnable / onDisable / onClean SillyTavern lifecycle hooks.
+ * @description Main orchestrator for ⚡ CN的极速引擎 (Akria-Turbo v2.0.0 — Lean Benchmarked Rewrite).
+ *              Strictly scoped to empirically verified Luker 2.8.0 mobile bottlenecks:
+ *              - Zero #chat content-visibility / contain rules (eliminates blank-text scrolling bug)
+ *              - Zero permanent non-passive pointermove listeners on document
+ *              - Zero document.body full-subtree MutationObservers or Node.prototype patches
+ *              - Zero synchronous full-chat deep clones or forced open closedDrawers
  */
 
 'use strict';
@@ -10,18 +13,14 @@
 import {
     EXT_VERSION,
     getSettings,
-    saveSettings,
     initSettings,
     ensureSettingsPanel,
     removeSettingsPanel,
     syncSettingsUi,
 } from './settings.js';
-import { syncCoreDrawerTurbo, deactivateCoreDrawerTurbo }       from './core-drawer-turbo.js';
-import { syncPresetRegexTurbo, deactivatePresetRegexTurbo }     from './preset-regex-turbo.js';
-import { syncWorldInfoTurbo, deactivateWorldInfoTurbo }         from './worldinfo-turbo.js';
-import { syncMobileKeyboardGuard, deactivateMobileKeyboardGuard } from './mobile-keyboard-guard.js';
-import { syncChatEditTurbo, deactivateChatEditTurbo }           from './chat-edit-turbo.js';
-import { syncCleanerRuntime, deactivateCleanerRuntime }         from './cleaner.js';
+import { syncMobileCore, deactivateMobileCore } from './mobile-core.js';
+import { syncUiSpeed, deactivateUiSpeed }       from './ui-speed.js';
+import { syncDailyTools, deactivateDailyTools } from './daily-tools.js';
 
 let _initialized     = false;
 let _disabledByHook  = false;
@@ -44,22 +43,15 @@ function syncAllModules() {
         deactivateAllModules();
         return;
     }
-
-    try { syncCoreDrawerTurbo(settings); } catch (err) { console.warn('[Akria-Turbo] coreDrawer sync error:', err); }
-    try { syncPresetRegexTurbo(settings); } catch (err) { console.warn('[Akria-Turbo] presetRegex sync error:', err); }
-    try { syncWorldInfoTurbo(settings); } catch (err) { console.warn('[Akria-Turbo] worldInfo sync error:', err); }
-    try { syncMobileKeyboardGuard(settings); } catch (err) { console.warn('[Akria-Turbo] mobileKb sync error:', err); }
-    try { syncChatEditTurbo(settings, saveSettings); } catch (err) { console.warn('[Akria-Turbo] chatEdit sync error:', err); }
-    try { syncCleanerRuntime(settings); } catch (err) { console.warn('[Akria-Turbo] cleaner sync error:', err); }
+    try { syncMobileCore(settings); } catch (err) { console.warn('[Akria-Turbo] mobileCore error:', err); }
+    try { syncUiSpeed(settings); } catch (err) { console.warn('[Akria-Turbo] uiSpeed error:', err); }
+    try { syncDailyTools(settings); } catch (err) { console.warn('[Akria-Turbo] dailyTools error:', err); }
 }
 
 function deactivateAllModules() {
-    try { deactivateCoreDrawerTurbo(); } catch {}
-    try { deactivatePresetRegexTurbo(); } catch {}
-    try { deactivateWorldInfoTurbo(); } catch {}
-    try { deactivateMobileKeyboardGuard(); } catch {}
-    try { deactivateChatEditTurbo(); } catch {}
-    try { deactivateCleanerRuntime(); } catch {}
+    try { deactivateMobileCore(); } catch {}
+    try { deactivateUiSpeed(); } catch {}
+    try { deactivateDailyTools(); } catch {}
 }
 
 function fullResyncFromHost() {
@@ -77,12 +69,7 @@ function bindHostLifecycleEvents() {
     const et = ctx?.event_types || ctx?.eventTypes;
     if (!es || !et) return;
 
-    const events = [
-        et.APP_READY,
-        et.SETTINGS_LOADED_AFTER,
-    ].filter(Boolean);
-
-    for (const ev of events) {
+    for (const ev of [et.APP_READY, et.SETTINGS_LOADED_AFTER].filter(Boolean)) {
         const fn = () => fullResyncFromHost();
         es.on(ev, fn);
         _lifecycleEvents.push({ es, ev, fn });
@@ -101,7 +88,7 @@ function unbindHostLifecycleEvents() {
 
 function scheduleStartupSettle() {
     clearSettleTimers();
-    for (const ms of [200, 900, 2200]) {
+    for (const ms of [250, 1200]) {
         _settleTimers.push(globalThis.setTimeout(() => {
             if (!_disabledByHook) fullResyncFromHost();
         }, ms));
@@ -120,7 +107,7 @@ function bootstrap() {
     bindHostLifecycleEvents();
     syncAllModules();
     scheduleStartupSettle();
-    console.log(`[Akria-Turbo] 📦 CN的Akria极速引擎 v${EXT_VERSION} initialized`);
+    console.log(`[Akria-Turbo] ⚡ CN的极速引擎 v${EXT_VERSION} initialized (lean rewrite)`);
 }
 
 export function onEnable() {
