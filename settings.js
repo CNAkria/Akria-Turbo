@@ -14,7 +14,7 @@ import {
 } from './cleaner.js';
 
 export const EXT_SETTINGS_KEY = 'akria_turbo';
-export const EXT_VERSION      = '2.0.0';
+export const EXT_VERSION      = '2.0.1';
 const TOASTR_TITLE            = 'CN的极速引擎';
 
 export const DEFAULTS = Object.freeze({

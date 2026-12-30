@@ -22,10 +22,11 @@ import { syncMobileCore, deactivateMobileCore } from './mobile-core.js';
 import { syncUiSpeed, deactivateUiSpeed }       from './ui-speed.js';
 import { syncDailyTools, deactivateDailyTools } from './daily-tools.js';
 
-let _initialized     = false;
-let _disabledByHook  = false;
-let _lifecycleEvents = [];
-let _settleTimers    = [];
+let _initialized          = false;
+let _disabledByHook       = false;
+let _lifecycleEvents      = [];
+let _bindingLifecycle     = false;
+let _settleTimers         = [];
 
 function getCtx() {
     return globalThis.SillyTavern?.getContext?.() ?? null;
@@ -63,16 +64,25 @@ function fullResyncFromHost() {
 }
 
 function bindHostLifecycleEvents() {
-    if (_lifecycleEvents.length > 0) return;
+    if (_lifecycleEvents.length > 0 || _bindingLifecycle) return;
     const ctx = getCtx();
     const es = ctx?.eventSource;
     const et = ctx?.event_types || ctx?.eventTypes;
     if (!es || !et) return;
 
-    for (const ev of [et.APP_READY, et.SETTINGS_LOADED_AFTER].filter(Boolean)) {
-        const fn = () => fullResyncFromHost();
-        es.on(ev, fn);
-        _lifecycleEvents.push({ es, ev, fn });
+    // Guard against SillyTavern/Luker sticky APP_READY synchronous replay during hot onEnable()
+    _bindingLifecycle = true;
+    try {
+        for (const ev of [et.APP_READY, et.SETTINGS_LOADED_AFTER].filter(Boolean)) {
+            const fn = () => {
+                if (_bindingLifecycle) return;
+                fullResyncFromHost();
+            };
+            _lifecycleEvents.push({ es, ev, fn });
+            es.on(ev, fn);
+        }
+    } finally {
+        _bindingLifecycle = false;
     }
 }
 

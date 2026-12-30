@@ -28,14 +28,22 @@ function check(name, fn) {
     console.log(`PASS [${passed}]: ${name}`);
 }
 
-check('Manifest v2.0.0 & retired legacy bloated files deleted', () => {
+check('Manifest v2.0.1 & retired legacy bloated files deleted', () => {
     const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
-    assert.equal(manifest.version, '2.0.0');
+    assert.equal(manifest.version, '2.0.1');
     assert.equal(manifest.display_name, '⚡ CN的极速引擎');
 
     for (const retired of ['core-drawer-turbo.js', 'preset-regex-turbo.js', 'worldinfo-turbo.js', 'mobile-keyboard-guard.js', 'chat-edit-turbo.js']) {
         assert.equal(fs.existsSync(path.join(ROOT, retired)), false, `Retired file ${retired} must be removed`);
     }
+});
+
+check('Sticky APP_READY synchronous replay on onEnable() cannot cause stack overflow', () => {
+    const indexSrc = fs.readFileSync(path.join(ROOT, 'index.js'), 'utf8');
+    assert.ok(indexSrc.includes('_bindingLifecycle'), 'index.js must guard bindHostLifecycleEvents against sticky APP_READY replay');
+    const pushPos = indexSrc.indexOf('_lifecycleEvents.push');
+    const onPos = indexSrc.indexOf('es.on(ev, fn)');
+    assert.ok(pushPos > 0 && onPos > pushPos, 'Must register listener record BEFORE calling es.on(ev, fn)');
 });
 
 check('Zero v1.x harmful anti-patterns remain across entire Akria-Turbo v2.0.0 codebase', () => {
